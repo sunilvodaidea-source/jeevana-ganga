@@ -1,0 +1,4 @@
+ser-agent: *
+Allow: /
+
+Sitemap: https://jeevana-ganga.vercel.app/sitemap.xml

@@ -341,6 +341,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
   from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+ mport {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 // Track buttons use event delegation, avoiding broken inline URL quoting.
 document.getElementById("list").addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");

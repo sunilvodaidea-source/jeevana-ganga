@@ -329,64 +329,34 @@ document.getElementById("adminPanel").style.display = "none";
 render();
 </script>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
+ signInWithPopup,
   onAuthStateChanged,
   signOut
- import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut }
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
-  from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
- mport {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
-// Track buttons use event delegation, avoiding broken inline URL quoting.
-document.getElementById("list").addEventListener("click", event => {
-  const button = event.target.closest("button[data-action]");
-  if (!button) return;
-  const id = button.dataset.id;
-  const action = button.dataset.action;
-  if (action === "play") playSong(id);
-  if (action === "open") openSong(id);
-  if (action === "edit" && isAdmin) editSong(id);
-  if (action === "delete" && isAdmin) deleteSong(id);
-});
-document.getElementById("adminPanel").style.display = "none";
-render();
-</script>
+}
+from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
-import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
-  from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 const firebaseConfig = {
-   apiKey:"AIzaSyCkJjshPap_y1b64SeLh-nz99GCL6npWso",
-  authDomain: "jeevana-ganga.firebaseapp.com", 
+  apiKey: "AIzaSyCkJjshPap_y1b64SeLh-nz99GCL6npWso",
+  authDomain: "jeevana-ganga.firebaseapp.com",
   projectId: "jeevana-ganga",
   storageBucket: "jeevana-ganga.firebasestorage.app",
-  messagingSenderId:"524415465646" ,
+  messagingSenderId: "524415465646",
   appId: "1:524415465646:web:c59419474f76f5c907153f",
 };
+
 const app = initializeApp(firebaseConfig);
+
 const db = getFirestore(app);
+
 const auth = getAuth(app);
+
 const provider = new GoogleAuthProvider();
+
 window.auth = auth;
 window.provider = provider;
 window.signInWithPopup = signInWithPopup;
 window.signOut = signOut;
 
-
-window.auth = auth;
-window.provider = provider;
 window.db = db;
 window.collection = collection;
 window.getDocs = getDocs;
@@ -394,7 +364,10 @@ window.addDoc = addDoc;
 window.deleteDoc = deleteDoc;
 window.doc = doc;
 window.updateDoc = updateDoc;
-document.getElementById("status").textContent = "✅ Firebase Connected";
+
+document.getElementById("status").textContent =
+"✅ Firebase Connected";
+
 window.loadSongs?.();
 </script>
 </body>
